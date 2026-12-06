@@ -32,10 +32,12 @@ let remembered: Side = "pro"
 type HomeSidesProps = {
   pro: ReactNode
   personal: ReactNode
+  /** The headline numbers, shown in the hero on the professional side. */
+  glance?: ReactNode
 }
 
 /** The hero, and the switch between the two sides of the home page. */
-function HomeSides({ pro, personal }: HomeSidesProps) {
+function HomeSides({ pro, personal, glance }: HomeSidesProps) {
   const [side, setSide] = useState<Side>(() => remembered)
   const current = sides.find((item) => item.id === side) ?? sides[0]
 
@@ -64,6 +66,7 @@ function HomeSides({ pro, personal }: HomeSidesProps) {
           <div className="rest">
             <p className="line">{current.line}</p>
             <p className="own">{current.own}</p>
+            {side === "pro" ? glance : null}
             <div className="pick">
               <div className="sides" role="group" aria-label="Which side of me">
                 {sides.map((item) => (
