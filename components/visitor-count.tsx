@@ -2,16 +2,18 @@
 
 import { useEffect, useState } from "react"
 
-// The counter the old site used, so the count carries on from where it was.
-const API = "https://page-views-api.ratneshc.com/api/v1"
-const SITE = "devraj-jhala-portfolio"
+// Abacus, a free public counter. Its first hit creates the counter, and it
+// stays as long as it is read at least once every six months.
+const COUNTER = "https://abacus.jasoncameron.dev"
+const NAME = "devraj.pro/visitors"
 
-/** One count for the whole site, kept under the home page's path. */
-function countUrl(endpoint: "track" | "views") {
-  const query = new URLSearchParams({ path: "/", site: SITE })
+// The counter this site used before was shut down by its owner on a reading
+// of 241, so the count carries on from there.
+const CARRIED_OVER = 241
 
-  return `${API}/${endpoint}?${query}`
-}
+// Set once a visit has been counted, so reloads and other pages in the same
+// visit are not counted again.
+const COUNTED = "visit-counted"
 
 /** 1 becomes "1st", 22 "22nd", 1013 "1,013th". */
 function ordinal(value: number) {
@@ -24,33 +26,54 @@ function ordinal(value: number) {
   return `${value.toLocaleString("en")}${suffix}`
 }
 
+function alreadyCounted() {
+  try {
+    return sessionStorage.getItem(COUNTED) === "1"
+  } catch {
+    return false
+  }
+}
+
+function markCounted() {
+  try {
+    sessionStorage.setItem(COUNTED, "1")
+  } catch {
+    // Private windows may refuse storage. The visit is still counted once here.
+  }
+}
+
 /**
- * Which visitor this is, counted across the whole site.
+ * Which visitor this is, counted once per visit across the whole site.
  * Stays empty if the count cannot be fetched.
  */
 function VisitorCount() {
-  const [views, setViews] = useState<number | null>(null)
+  const [visitors, setVisitors] = useState<number | null>(null)
 
   useEffect(() => {
     let cancelled = false
 
     async function load() {
       // A dev server only reads the count, so working on the site adds nothing.
-      if (process.env.NODE_ENV === "production") {
-        await fetch(countUrl("track"), {
-          cache: "no-store",
-          keepalive: true,
-        }).catch(() => null)
+      const count = process.env.NODE_ENV === "production" && !alreadyCounted()
+      const response = await fetch(
+        `${COUNTER}/${count ? "hit" : "get"}/${NAME}`,
+        { cache: "no-store" }
+      )
+
+      if (count && response.ok) {
+        markCounted()
       }
 
-      const response = await fetch(countUrl("views"), { cache: "no-store" })
-      const data: { views?: number } | null = response.ok
+      // Before the first visit is counted the counter does not exist yet.
+      const data: { value?: number } | null = response.ok
         ? await response.json()
-        : null
-      const total = Number(data?.views)
+        : response.status === 404
+          ? { value: 0 }
+          : null
+      const value = Number(data?.value)
 
-      if (!cancelled && Number.isInteger(total) && total > 0) {
-        setViews(total)
+      if (!cancelled && Number.isInteger(value) && value >= 0) {
+        setVisitors(CARRIED_OVER + value)
       }
     }
 
@@ -61,13 +84,13 @@ function VisitorCount() {
     }
   }, [])
 
-  if (views === null) {
+  if (visitors === null) {
     return <p className="visits" aria-hidden="true" />
   }
 
   return (
     <p className="visits">
-      You are the <b>{ordinal(views)}</b> visitor.
+      You are the <b>{ordinal(visitors)}</b> visitor.
     </p>
   )
 }
