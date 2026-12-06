@@ -63,6 +63,17 @@ const revalidateSeconds = 86_400
 
 const packageDefinitions: PackageDefinition[] = [
   {
+    projectSlug: "conseqax",
+    name: "consequa-x",
+    registry: "PyPI",
+    registryUrl: "https://pypi.org/project/consequa-x/",
+    fallback: {
+      version: "2.1.2",
+      downloadsLastMonth: 115,
+      lastPublished: "2026-10-20",
+    },
+  },
+  {
     projectSlug: "custom-dl-optimizer",
     name: "custom-dl-optimizer",
     registry: "PyPI",

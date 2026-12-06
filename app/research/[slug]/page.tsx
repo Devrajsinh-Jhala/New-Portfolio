@@ -54,6 +54,11 @@ export default async function ResearchDetailPage({
     notFound()
   }
 
+  const related = (work.related ?? []).flatMap((relatedSlug) => {
+    const paper = getResearchWork(relatedSlug)
+
+    return paper ? [paper] : []
+  })
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
@@ -133,6 +138,19 @@ export default async function ResearchDetailPage({
               ) : null}
             </Fragment>
           ))}
+          {related.length ? (
+            <>
+              <h2 id="related-publications">Related publications</h2>
+              <ul>
+                {related.map((paper) => (
+                  <li key={paper.slug}>
+                    <Link href={`/research/${paper.slug}`}>{paper.title}</Link>{" "}
+                    ({paper.category})
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
         </div>
 
         <p className="mono" style={{ marginTop: "2.25rem", lineHeight: 1.8 }}>

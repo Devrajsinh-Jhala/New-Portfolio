@@ -4,41 +4,35 @@ import Link from "next/link"
 import { Arise, type AriseItem } from "@/components/arise"
 import { Page, PageHead, Shared } from "@/components/page"
 import { getPackageStats, getPackageStatsForProject } from "@/lib/package-stats"
-import { getProjects } from "@/lib/projects"
+import { getEarlierBuilds, getOpenSourceProjects } from "@/lib/projects"
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Open-source packages on npm and PyPI, and the full-stack apps Devrajsinh Jhala learned on, each with its own write-up.",
+    "Open-source packages on npm and PyPI, a web app for learning with AI, and the full-stack apps Devrajsinh Jhala learned on, each with its own write-up.",
   alternates: { canonical: "/projects" },
 }
 
 export default async function ProjectsPage() {
-  const projects = getProjects()
   const packageStats = await getPackageStats()
-  const packages: AriseItem[] = projects
-    .flatMap((project) => {
-      const stats = getPackageStatsForProject(packageStats, project.slug)
+  const openSource: AriseItem[] = getOpenSourceProjects().map((project) => {
+    const stats = getPackageStatsForProject(packageStats, project.slug)
 
-      return stats
-        ? [
-            {
-              slug: project.slug,
-              title: project.title,
-              blurb: project.blurb ?? project.summary,
-              registry: stats.registry,
-              version: stats.version,
-              downloads: stats.downloadsLastMonth,
-              downloadsAllTime: stats.downloadsAllTime,
-              install: project.installCommand,
-              docsUrl: project.liveUrl,
-              codeUrl: project.codeUrl,
-            },
-          ]
-        : []
-    })
-    .sort((first, second) => second.downloads - first.downloads)
-  const builds = projects.filter((project) => !project.packageName)
+    return {
+      slug: project.slug,
+      title: project.title,
+      blurb: project.blurb ?? project.summary,
+      category: project.category,
+      registry: stats?.registry,
+      version: stats?.version,
+      downloads: stats?.downloadsLastMonth,
+      downloadsAllTime: stats?.downloadsAllTime,
+      install: project.installCommand,
+      liveUrl: project.liveUrl,
+      codeUrl: project.codeUrl,
+    }
+  })
+  const builds = getEarlierBuilds()
 
   return (
     <Page>
@@ -47,7 +41,7 @@ export default async function ProjectsPage() {
       </PageHead>
 
       <section>
-        <Arise items={packages} />
+        <Arise items={openSource} />
         <p className="mono" style={{ marginTop: "1.5rem" }}>
           Counts are read from npm and PyPI once a day. They count downloads,
           not people.

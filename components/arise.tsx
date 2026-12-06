@@ -9,19 +9,22 @@ type AriseItem = {
   slug: string
   title: string
   blurb: string
-  registry: string
-  version: string
+  category: string
+  /** Only for published packages, along with the version and the counts. */
+  registry?: string
+  version?: string
   /** Downloads over the last 30 days. */
-  downloads: number
+  downloads?: number
   downloadsAllTime?: number
   install?: string
-  docsUrl?: string
+  /** The documentation for a package, or the site itself for an app. */
+  liveUrl?: string
   codeUrl?: string
 }
 
 /**
- * The open-source packages. The word lights up, then each package rises out
- * of its shadow while its download count runs up.
+ * The open-source work. The word lights up, then each project rises out of
+ * its shadow while its download count, if it has one, runs up.
  */
 function Arise({ items }: { items: AriseItem[] }) {
   const [word, setWord] = useState(false)
@@ -35,7 +38,8 @@ function Arise({ items }: { items: AriseItem[] }) {
 
     function countUp(i: number) {
       const element = counts.current[i]
-      const end = items[i].downloads
+      // Only a package has a count to run up.
+      const end = items[i].downloads ?? 0
       const start = performance.now()
 
       if (!element || reduce) {
@@ -95,20 +99,24 @@ function Arise({ items }: { items: AriseItem[] }) {
                   </Shared>
                 </h3>
                 <p>{item.blurb}</p>
-                <span className="mono">
-                  {item.registry} · v{item.version} ·{" "}
-                  <b
-                    ref={(element) => {
-                      counts.current[i] = element
-                    }}
-                  >
-                    {item.downloads.toLocaleString("en")}
-                  </b>{" "}
-                  downloads in 30 days
-                  {item.downloadsAllTime
-                    ? ` · ${item.downloadsAllTime.toLocaleString("en")} all time`
-                    : ""}
-                </span>
+                {item.registry && item.downloads !== undefined ? (
+                  <span className="mono">
+                    {item.registry} · v{item.version} ·{" "}
+                    <b
+                      ref={(element) => {
+                        counts.current[i] = element
+                      }}
+                    >
+                      {item.downloads.toLocaleString("en")}
+                    </b>{" "}
+                    downloads in 30 days
+                    {item.downloadsAllTime
+                      ? ` · ${item.downloadsAllTime.toLocaleString("en")} all time`
+                      : ""}
+                  </span>
+                ) : (
+                  <span className="mono">{item.category}</span>
+                )}
                 {item.install ? (
                   <code className="cmd">{item.install}</code>
                 ) : null}
@@ -116,14 +124,14 @@ function Arise({ items }: { items: AriseItem[] }) {
                   <Link className="lk" href={`/projects/${item.slug}`}>
                     the write-up →
                   </Link>
-                  {item.docsUrl ? (
+                  {item.liveUrl ? (
                     <a
                       className="lk"
-                      href={item.docsUrl}
+                      href={item.liveUrl}
                       target="_blank"
                       rel="noopener"
                     >
-                      documentation ↗
+                      {item.registry ? "documentation" : "live site"} ↗
                     </a>
                   ) : null}
                   {item.codeUrl ? (

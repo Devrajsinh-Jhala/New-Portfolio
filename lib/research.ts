@@ -24,9 +24,71 @@ type ResearchWork = {
   paperUrl: string
   metrics: ResearchMetric[]
   sections: ResearchSection[]
+  /** Slugs of other papers on the same problem, listed at the end of the page. */
+  related?: string[]
 }
 
 const researchWorks: ResearchWork[] = [
+  {
+    slug: "bits-har-human-activity-recognition-using-explainable-deep-learning-models",
+    title:
+      "BITS-HAR: Human Activity Recognition Using Explainable Deep Learning Models",
+    published: "January 23, 2026",
+    category: "BROADNETS 2024",
+    venue:
+      "International Conference on Broadband Communications, Networks and Systems",
+    publisher: "Springer Nature",
+    publicationType: "Conference paper",
+    doi: "10.1007/978-3-032-14350-1_3",
+    authors: [
+      "Devrajsinh Jhala",
+      "Gladwin Kurian",
+      "Yogesh Kumar Agrawal",
+      "Ishan Jat",
+      "Hemant Rathore",
+    ],
+    summary:
+      "Explainable human activity recognition from smartphone sensors. A joint CNN-LSTM reaches 99.03% on UCI HAR, SHAP and LIME surface the top 15 features behind each prediction, and an Android app runs the model on live phone sensor data at 91.75% accuracy.",
+    keywords: [
+      "Human Activity Recognition",
+      "Explainable AI",
+      "CNN-LSTM",
+      "SHAP",
+      "LIME",
+      "Android",
+    ],
+    paperUrl: "https://link.springer.com/chapter/10.1007/978-3-032-14350-1_3",
+    metrics: [
+      { label: "Best accuracy", value: "99.03%" },
+      { label: "Live phone data", value: "91.75%" },
+      { label: "Explained with", value: "SHAP, LIME" },
+    ],
+    sections: [
+      {
+        title: "Key Findings",
+        bullets: [
+          "A joint CNN-LSTM model reached 99.03% accuracy on the UCI HAR dataset.",
+          "SHAP and LIME surfaced the top 15 features behind each prediction.",
+          "An Android app runs the model on live phone sensor data, where it reached 91.75% accuracy.",
+        ],
+      },
+      {
+        title: "My Role",
+        paragraphs: [
+          "I am the first and corresponding author. The work was done in the Department of Computer Science and Information Systems at BITS Pilani, K. K. Birla Goa Campus.",
+        ],
+      },
+      {
+        title: "Publication",
+        paragraphs: [
+          "Presented at BROADNETS 2024 and published in Broadband Communications, Networks, and Systems, Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering (LNICST), volume 674, pages 33 to 51, Springer, Cham. Published online on 23 January 2026.",
+        ],
+      },
+    ],
+    related: [
+      "smart-phone-sensor-data-fusion-a-joint-learning-approach-to-activity-recognition",
+    ],
+  },
   {
     slug: "from-brain-signals-to-diagnosis-a-joint-learning-approach-for-adhd-detection",
     title:
@@ -213,6 +275,9 @@ const researchWorks: ResearchWork[] = [
           "This work shows how deep fusion architectures can extract both short-term features and long-term patterns from multi-sensor data. Combining CNNs, LSTMs, and Transformers produced a robust activity-recognition model suitable for real-world applications.",
         ],
       },
+    ],
+    related: [
+      "bits-har-human-activity-recognition-using-explainable-deep-learning-models",
     ],
   },
   {

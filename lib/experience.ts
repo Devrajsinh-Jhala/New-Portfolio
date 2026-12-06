@@ -75,7 +75,7 @@ const levels: Level[] = [
     ],
     unlocked: ["LangChain", "LLM APIs", "SEO"],
     sideQuest:
-      "Four papers published, a master’s at BITS Pilani, Goa, and a win at LogiTHON 2025.",
+      "Five papers published, a master’s at BITS Pilani, Goa, and a win at LogiTHON 2025.",
   },
   {
     tag: "MediaTek",
