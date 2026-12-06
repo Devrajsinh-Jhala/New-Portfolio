@@ -8,11 +8,16 @@ import { NoteBox } from "@/components/note-box"
 import { Page, Shared } from "@/components/page"
 import { PostLink } from "@/components/post-list"
 import { Skills } from "@/components/skills"
+import { StatusWindow } from "@/components/status-window"
 import { anime } from "@/lib/anime"
 import { getPosts, toSummary } from "@/lib/blog"
 import { getBooks, toSpine } from "@/lib/books"
 import { education, levels } from "@/lib/experience"
-import { getPackageStats, getPackageStatsForProject } from "@/lib/package-stats"
+import {
+  getPackageStats,
+  getPackageStatsForProject,
+  summarisePackages,
+} from "@/lib/package-stats"
 import { countWord, formatDate } from "@/lib/post-format"
 import { getOpenSourceProjects } from "@/lib/projects"
 import { getResearchWorks, getResearchYear } from "@/lib/research"
@@ -23,6 +28,21 @@ export default async function HomePage() {
     project,
     stats: getPackageStatsForProject(packageStats, project.slug),
   }))
+  const summary = summarisePackages(packageStats)
+  const shares = openSource
+    .flatMap(({ project, stats }) =>
+      stats
+        ? [
+            {
+              slug: project.slug,
+              title: project.title,
+              registry: stats.registry,
+              downloads: stats.downloadsAllTime,
+            },
+          ]
+        : []
+    )
+    .sort((first, second) => second.downloads - first.downloads)
   const papers = getResearchWorks()
   const posts = getPosts().slice(0, 3).map(toSummary)
   const books = getBooks().map(toSpine)
@@ -36,9 +56,29 @@ export default async function HomePage() {
             <Skills />
 
             <section className="sec tight">
+              <h2 className="h">Open source</h2>
+              <p className="sub">
+                {countWord(summary.packages, true)} packages I build and
+                maintain on npm and PyPI.
+              </p>
+              <StatusWindow
+                packages={summary.packages}
+                registries={summary.registries
+                  .map((item) => `${item.count} ${item.registry}`)
+                  .join(" · ")}
+                downloadsAllTime={summary.downloadsAllTime}
+                downloadsLastMonth={summary.downloadsLastMonth}
+                releases={summary.releases}
+                since={formatDate(summary.since, "month")}
+                bars={shares}
+                daily={summary.daily}
+              />
+            </section>
+
+            <section className="sec tight">
               <div className="duo">
                 <div>
-                  <h2 className="h">Open source</h2>
+                  <h2 className="h">Projects</h2>
                   <ul className="rows">
                     {openSource.map(({ project, stats }) => (
                       <li key={project.slug}>

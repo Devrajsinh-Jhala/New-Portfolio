@@ -192,6 +192,36 @@ button{font:inherit;color:inherit}
 .stats.big{gap:.6rem 2.5rem;margin-top:1.5rem;padding:1rem 0;border-block:1px solid var(--line);font-size:.72rem}
 .stats.big span{display:grid;gap:.15rem}
 .stats.big b{font:700 1.35rem var(--display);letter-spacing:-.01em}
+
+/* The status window: the open-source packages added up. */
+.status{margin-top:clamp(1.25rem,3vw,2rem);padding:clamp(1rem,2.5vw,1.5rem) clamp(1.1rem,3vw,2rem) clamp(1.1rem,2.5vw,1.75rem);background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.status-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.status-head .tag{display:flex;align-items:center;gap:.6rem;font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.status-head .tag::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.status-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem clamp(2rem,5vw,3.5rem);margin-top:.4rem}
+.status-stats{margin:0}
+.status-stats div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);align-items:baseline;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.status-stats div:last-child{border-bottom:0}
+.status dt,.status-share .label{font:.72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.status dd{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .9rem}
+.status dd b{font:700 clamp(2rem,4.2vw,2.75rem)/1 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.status dd b.hi{color:var(--accent)}
+.status dd .note{font:.72rem var(--mono);color:var(--muted)}
+.status-share{padding-top:1.1rem}
+.status-share ul{display:grid;gap:1.1rem;margin-top:1.1rem}
+.status-share li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.5rem 1rem}
+.status-share a{text-decoration:none}
+.status-share a:hover{color:var(--accent)}
+.status-share li>.mono b{font-weight:500;color:var(--fg);font-variant-numeric:tabular-nums}
+.meter{grid-column:1 / -1;display:block;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:3px;transform-origin:left;transform:scaleX(var(--w));transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.status[data-armed] .meter i{transform:scaleX(0)}
+.status figure{margin:1.4rem 0 0;padding-top:1.1rem;border-top:1px solid var(--line)}
+.status svg{display:block;width:100%;height:56px}
+.status .area{fill:var(--accent);opacity:.14}
+.status .line{fill:none;stroke:var(--accent);stroke-width:1.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.status figcaption{margin-top:.5rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .yh{font:700 1.35rem var(--display);letter-spacing:-.01em;margin-top:2.25rem}
 .yh + .rows{margin-top:.6rem}
 .story{display:grid;gap:1.1em;font-size:1.1rem;line-height:1.72}
@@ -339,10 +369,17 @@ html[data-vt="side"]::view-transition-new(root){z-index:1}
   .quest{margin-top:.6rem;font-size:.88rem;line-height:1.4}
   .xp{margin-bottom:1rem}
   .rows li,.paper{grid-template-columns:3.6rem minmax(0,1fr);gap:.75rem}
+  .status-body{grid-template-columns:minmax(0,1fr)}
+  .status-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem .75rem;padding-top:.7rem}
+  .status-stats div{grid-template-columns:minmax(0,1fr);gap:.3rem;padding:0;border:0}
+  .status dd{flex-direction:column;align-items:flex-start;gap:.3rem}
+  .status dd b{font-size:2.1rem}
+  .status-share{border-top:1px solid var(--line)}
   .sides button{padding:.36rem .6rem}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .arise[data-armed] .shadow:not(.risen) .rise{transform:none;opacity:1;filter:none}
+  .status[data-armed] .meter i{transform:scaleX(var(--w))}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important;animation-delay:0s!important}
 }
