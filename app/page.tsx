@@ -22,6 +22,16 @@ import { countWord, formatDate } from "@/lib/post-format"
 import { getOpenSourceProjects } from "@/lib/projects"
 import { getResearchWorks, getResearchYear } from "@/lib/research"
 
+/** 16791 becomes "16.8k". */
+function compact(value: number) {
+  return new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  })
+    .format(value)
+    .toLowerCase()
+}
+
 export default async function HomePage() {
   const packageStats = await getPackageStats()
   const openSource = getOpenSourceProjects().map((project) => ({
@@ -50,11 +60,25 @@ export default async function HomePage() {
   return (
     <Page>
       <HomeSides
+        glance={
+          <p className="glance">
+            <span>
+              <b>{summary.packages}</b> open-source packages
+            </span>
+            <span>
+              <b className="hi">{compact(summary.downloadsAllTime)}</b>{" "}
+              downloads
+            </span>
+            <span>
+              <b>{compact(summary.downloadsLastMonth)}</b> this month
+            </span>
+            <span>
+              <b>{papers.length}</b> papers
+            </span>
+          </p>
+        }
         pro={
           <>
-            <Levels levels={levels} />
-            <Skills />
-
             <section className="sec tight">
               <h2 className="h">Open source</h2>
               <p className="sub">
@@ -74,6 +98,9 @@ export default async function HomePage() {
                 daily={summary.daily}
               />
             </section>
+
+            <Levels levels={levels} />
+            <Skills />
 
             <section className="sec tight">
               <div className="duo">
