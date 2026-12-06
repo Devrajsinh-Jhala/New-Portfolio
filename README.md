@@ -118,6 +118,7 @@ Package versions and download counts are read from npm and PyPI once a day by `l
 | Anime list | `lib/anime.ts` |
 | Hero text for the two sides | `components/home-sides.tsx` |
 | About page text | `app/about/page.tsx` |
+| Visitor count in the footer (an Abacus counter, carried on from the old count of 241) | `components/visitor-count.tsx` |
 | Skills icons and groups | `components/skills.tsx` |
 
 ## Theme
