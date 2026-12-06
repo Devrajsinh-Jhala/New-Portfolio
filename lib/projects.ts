@@ -11,7 +11,7 @@ type ProjectFrontmatter = {
   packageName?: string
   packageRegistry?: "PyPI" | "npm"
   installCommand?: string
-  /** One short sentence, for lists. */
+  /** One short sentence, for lists. Marks the project as current open-source work. */
   tagline?: string
   /** A fuller description in my own words, for the projects page. */
   blurb?: string
@@ -223,6 +223,20 @@ function getProjects() {
     })
 }
 
+/**
+ * The current open-source work: every project with a tagline, in the order
+ * its `order` field gives. The rest are the earlier builds.
+ */
+function getOpenSourceProjects() {
+  return getProjects()
+    .filter((project) => project.tagline)
+    .sort((first, second) => first.order - second.order)
+}
+
+function getEarlierBuilds() {
+  return getProjects().filter((project) => !project.tagline)
+}
+
 function getProject(slug: string) {
   if (!getProjectSlugs().includes(slug)) {
     return null
@@ -252,5 +266,12 @@ function getProjectHeadings(markdown: string): ProjectTocItem[] {
     .filter((heading): heading is ProjectTocItem => Boolean(heading))
 }
 
-export { getProject, getProjectHeadings, getProjects, slugify }
+export {
+  getEarlierBuilds,
+  getOpenSourceProjects,
+  getProject,
+  getProjectHeadings,
+  getProjects,
+  slugify,
+}
 export type { Project, ProjectTocItem }

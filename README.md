@@ -102,7 +102,9 @@ My notes, in Markdown.
 
 ### A project
 
-Projects live in `content/projects/<slug>/index.md`. Required fields: `title`, `published`, `category`, `summary`, `order`. Optional: `liveUrl`, `codeUrl`, `tech`, `features`, and for published packages `packageName`, `packageRegistry` (`npm` or `PyPI`), `installCommand`, `tagline` and `blurb`.
+Projects live in `content/projects/<slug>/index.md`. Required fields: `title`, `published`, `category`, `summary`, `order`. Optional: `liveUrl`, `codeUrl`, `tech`, `features`, `tagline` and `blurb`, and for published packages `packageName`, `packageRegistry` (`npm` or `PyPI`) and `installCommand`.
+
+A project with a `tagline` is current open-source work: it gets a card on the projects page and a row on the home page, in the order its `order` field gives (1 first). Projects without one are listed as earlier builds.
 
 Package versions and download counts are read from npm and PyPI once a day by `lib/package-stats.ts`, which also holds fallback values for when a registry cannot be reached. A new package needs an entry there.
 

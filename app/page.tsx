@@ -14,21 +14,15 @@ import { getBooks, toSpine } from "@/lib/books"
 import { education, levels } from "@/lib/experience"
 import { getPackageStats, getPackageStatsForProject } from "@/lib/package-stats"
 import { countWord, formatDate } from "@/lib/post-format"
-import { getProjects } from "@/lib/projects"
+import { getOpenSourceProjects } from "@/lib/projects"
 import { getResearchWorks, getResearchYear } from "@/lib/research"
 
 export default async function HomePage() {
   const packageStats = await getPackageStats()
-  const packages = getProjects()
-    .flatMap((project) => {
-      const stats = getPackageStatsForProject(packageStats, project.slug)
-
-      return stats ? [{ project, stats }] : []
-    })
-    .sort(
-      (first, second) =>
-        second.stats.downloadsLastMonth - first.stats.downloadsLastMonth
-    )
+  const openSource = getOpenSourceProjects().map((project) => ({
+    project,
+    stats: getPackageStatsForProject(packageStats, project.slug),
+  }))
   const papers = getResearchWorks()
   const posts = getPosts().slice(0, 3).map(toSummary)
   const books = getBooks().map(toSpine)
@@ -46,9 +40,9 @@ export default async function HomePage() {
                 <div>
                   <h2 className="h">Open source</h2>
                   <ul className="rows">
-                    {packages.map(({ project, stats }) => (
+                    {openSource.map(({ project, stats }) => (
                       <li key={project.slug}>
-                        <span className="mono">{stats.registry}</span>
+                        <span className="mono">{stats?.registry ?? "web"}</span>
                         <span className="t">
                           <Shared name={`project-${project.slug}`}>
                             <Link
@@ -59,9 +53,10 @@ export default async function HomePage() {
                             </Link>
                           </Shared>
                           <span className="mono m">
-                            {project.tagline ? `${project.tagline} ` : ""}
-                            {stats.downloadsLastMonth.toLocaleString("en")}{" "}
-                            downloads in 30 days.
+                            {project.tagline}
+                            {stats
+                              ? ` ${stats.downloadsLastMonth.toLocaleString("en")} downloads in 30 days.`
+                              : ""}
                           </span>
                         </span>
                       </li>
@@ -86,6 +81,7 @@ export default async function HomePage() {
                               {paper.title}
                             </Link>
                           </Shared>
+                          <span className="mono m">{paper.category}</span>
                         </span>
                       </li>
                     ))}

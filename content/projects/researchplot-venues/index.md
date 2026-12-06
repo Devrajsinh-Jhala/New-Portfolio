@@ -10,7 +10,7 @@ packageRegistry: PyPI
 installCommand: pip install researchplot-venues
 tagline: Audits research figures against venue rules.
 blurb: A Matplotlib tool that validates and audits publication figures against venue rules for IEEE, Nature, NeurIPS and others.
-order: 1
+order: 5
 tech:
   - Python
   - Matplotlib
